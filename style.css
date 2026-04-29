@@ -135,6 +135,80 @@ input, textarea { font-family: var(--font); }
 .history-item:hover { background:var(--bg-glass); color:var(--text-primary); }
 .history-item i { margin-right:8px; font-size:0.75rem; }
 
+/* ===== LOGIN SCREEN ===== */
+.login-screen {
+  position:fixed; inset:0; z-index:2000;
+  background:var(--bg-primary); display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+.login-container { position:relative; width:100%; max-width:480px; padding:20px; z-index:1; }
+.login-bg-orbs { position:fixed; inset:0; pointer-events:none; }
+.orb {
+  position:absolute; border-radius:50%; filter:blur(80px); opacity:0.4;
+}
+.orb-1 {
+  width:400px; height:400px; background:#00d4aa; top:-100px; left:-100px;
+  animation: orbFloat1 8s ease-in-out infinite;
+}
+.orb-2 {
+  width:350px; height:350px; background:#8b5cf6; bottom:-80px; right:-80px;
+  animation: orbFloat2 10s ease-in-out infinite;
+}
+.orb-3 {
+  width:250px; height:250px; background:#f43f5e; top:50%; left:50%;
+  transform:translate(-50%,-50%); animation: orbFloat3 12s ease-in-out infinite;
+}
+@keyframes orbFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+@keyframes orbFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-50px,-30px)} }
+@keyframes orbFloat3 { 0%,100%{transform:translate(-50%,-50%) scale(1)} 50%{transform:translate(-30%,-60%) scale(1.2)} }
+
+.login-card {
+  background:rgba(18,18,26,0.85); backdrop-filter:blur(24px);
+  border:1px solid var(--border); border-radius:var(--radius-lg);
+  padding:48px 40px; text-align:center;
+  box-shadow:0 8px 40px rgba(0,0,0,0.5); animation:slideUp 0.6s ease;
+}
+.login-logo {
+  width:72px; height:72px; margin:0 auto 20px;
+  background:var(--gradient-1); border-radius:20px;
+  display:flex; align-items:center; justify-content:center; font-size:30px;
+}
+.login-title { font-family:var(--font-display); font-size:2.4rem; font-weight:800; margin-bottom:8px; }
+.login-subtitle { color:var(--text-secondary); font-size:0.95rem; margin-bottom:28px; line-height:1.5; }
+.login-features {
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:32px;
+}
+.login-feat {
+  padding:6px 14px; border-radius:20px; font-size:0.8rem;
+  background:var(--bg-glass); border:1px solid var(--border); color:var(--text-secondary);
+}
+.login-feat i { margin-right:4px; color:var(--accent-1); }
+
+.google-sign-in-btn {
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  width:100%; padding:14px 24px; border-radius:var(--radius);
+  background:#ffffff; color:#333; font-size:1rem; font-weight:600;
+  transition:var(--transition); border:none;
+}
+.google-sign-in-btn:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(255,255,255,0.15); }
+.google-sign-in-btn:active { transform:translateY(0); }
+.google-icon { flex-shrink:0; }
+.login-note { font-size:0.78rem; color:var(--text-muted); margin-top:16px; }
+
+/* ===== USER PROFILE ===== */
+.user-profile {
+  display:flex; align-items:center; gap:10px;
+  padding:12px; border-radius:var(--radius);
+  background:var(--bg-glass); margin-top:8px;
+}
+.user-avatar {
+  width:36px; height:36px; border-radius:50%;
+  border:2px solid var(--accent-1); object-fit:cover;
+}
+.user-info { display:flex; flex-direction:column; min-width:0; }
+.user-name { font-size:0.85rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.user-email { font-size:0.7rem; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
 .sidebar-footer {
   display:flex; align-items:center; justify-content:space-between;
   padding-top:12px; border-top:1px solid var(--border); margin-top:8px;
@@ -308,8 +382,12 @@ input, textarea { font-family: var(--font); }
   .welcome-title { font-size:1.6rem; }
   .feature-cards { grid-template-columns:1fr 1fr; gap:10px; }
   .message { max-width:95%; }
+  .login-card { padding:32px 24px; }
+  .login-title { font-size:1.8rem; }
 }
 @media (max-width:480px) {
   .feature-cards { grid-template-columns:1fr; }
   .welcome-logo { width:64px; height:64px; font-size:26px; }
+  .login-features { gap:6px; }
 }
+
