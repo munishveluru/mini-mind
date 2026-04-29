@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mini Mind - Your multilingual AI companion for healthcare tips, education, travel, life guidance and emotional support. Supports English, Telugu, Hindi, Tamil, and Kannada.">
+    <title>Mini Mind — Multilingual Health, Education & Life Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- API Key Modal -->
+    <div id="apiKeyModal" class="modal-overlay">
+        <div class="modal-content glass-card">
+            <div class="modal-icon">
+                <i class="fas fa-key"></i>
+            </div>
+            <h2>Welcome to Mini Mind</h2>
+            <p>Enter your Google Gemini API key to get started. <br><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Get a free API key here <i class="fas fa-external-link-alt"></i></a></p>
+            <div class="api-input-group">
+                <input type="password" id="apiKeyInput" placeholder="Paste your Gemini API key..." autocomplete="off">
+                <button id="apiKeySubmit" class="btn-primary">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+            <p class="modal-note"><i class="fas fa-lock"></i> Your key is stored locally and never sent to our servers.</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app-container hidden">
+        <!-- Sidebar -->
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <span class="logo-text">Mini Mind</span>
+                </div>
+                <button id="newChatBtn" class="btn-icon" title="New Chat">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+
+            <!-- Categories -->
+            <div class="categories">
+                <h3 class="section-title">Categories</h3>
+                <button class="category-btn active" data-category="general">
+                    <i class="fas fa-comments"></i>
+                    <span>General Chat</span>
+                </button>
+                <button class="category-btn" data-category="healthcare">
+                    <i class="fas fa-heartbeat"></i>
+                    <span>Healthcare</span>
+                </button>
+                <button class="category-btn" data-category="education">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Education</span>
+                </button>
+                <button class="category-btn" data-category="travel">
+                    <i class="fas fa-plane"></i>
+                    <span>Travel</span>
+                </button>
+                <button class="category-btn" data-category="life">
+                    <i class="fas fa-seedling"></i>
+                    <span>Life & Wellness</span>
+                </button>
+                <button class="category-btn" data-category="feelings">
+                    <i class="fas fa-heart"></i>
+                    <span>Feelings & Emotions</span>
+                </button>
+            </div>
+
+            <!-- Language Selector -->
+            <div class="language-section">
+                <h3 class="section-title">Voice Language</h3>
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="en-IN" data-name="English">EN</button>
+                    <button class="lang-btn" data-lang="te-IN" data-name="తెలుగు">TE</button>
+                    <button class="lang-btn" data-lang="hi-IN" data-name="हिन्दी">HI</button>
+                    <button class="lang-btn" data-lang="ta-IN" data-name="தமிழ்">TA</button>
+                    <button class="lang-btn" data-lang="kn-IN" data-name="ಕನ್ನಡ">KN</button>
+                </div>
+                <p class="lang-label" id="currentLangLabel">English</p>
+            </div>
+
+            <!-- Chat History -->
+            <div class="chat-history">
+                <h3 class="section-title">Recent Chats</h3>
+                <div id="chatHistoryList" class="history-list">
+                    <!-- Dynamic content -->
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="changeApiKey" class="btn-text">
+                    <i class="fas fa-key"></i> Change API Key
+                </button>
+                <button id="toggleTheme" class="btn-icon" title="Toggle Theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Sidebar Toggle -->
+        <button id="sidebarToggle" class="sidebar-toggle">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Welcome Screen -->
+            <div id="welcomeScreen" class="welcome-screen">
+                <div class="welcome-content">
+                    <div class="welcome-logo pulse-glow">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h1 class="welcome-title">Hello! I'm <span class="gradient-text">Mini Mind</span></h1>
+                    <p class="welcome-subtitle">Your multilingual AI companion for health, education, travel & life guidance</p>
+                    
+                    <div class="feature-cards">
+                        <div class="feature-card" data-category="healthcare">
+                            <div class="feature-icon healthcare-icon"><i class="fas fa-heartbeat"></i></div>
+                            <h3>Healthcare Tips</h3>
+                            <p>Get wellness advice, nutrition tips, and health guidance</p>
+                        </div>
+                        <div class="feature-card" data-category="education">
+                            <div class="feature-icon education-icon"><i class="fas fa-graduation-cap"></i></div>
+                            <h3>Education</h3>
+                            <p>Learn new skills, get study tips, and academic help</p>
+                        </div>
+                        <div class="feature-card" data-category="travel">
+                            <div class="feature-icon travel-icon"><i class="fas fa-plane"></i></div>
+                            <h3>Travel Guide</h3>
+                            <p>Discover destinations, travel tips, and trip planning</p>
+                        </div>
+                        <div class="feature-card" data-category="life">
+                            <div class="feature-icon life-icon"><i class="fas fa-seedling"></i></div>
+                            <h3>Life & Wellness</h3>
+                            <p>Navigate life challenges, self-care, and growth</p>
+                        </div>
+                        <div class="feature-card" data-category="feelings">
+                            <div class="feature-icon feelings-icon"><i class="fas fa-heart"></i></div>
+                            <h3>Feelings</h3>
+                            <p>Express emotions, find comfort, and mental support</p>
+                        </div>
+                        <div class="feature-card" data-category="general">
+                            <div class="feature-icon general-icon"><i class="fas fa-comments"></i></div>
+                            <h3>General Chat</h3>
+                            <p>Ask anything! I'm here to help you</p>
+                        </div>
+                    </div>
+
+                    <div class="voice-languages">
+                        <p><i class="fas fa-microphone"></i> Voice support in:</p>
+                        <div class="lang-tags">
+                            <span class="lang-tag">English</span>
+                            <span class="lang-tag">తెలుగు</span>
+                            <span class="lang-tag">हिन्दी</span>
+                            <span class="lang-tag">தமிழ்</span>
+                            <span class="lang-tag">ಕನ್ನಡ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chatMessages" class="chat-messages hidden">
+                <!-- Dynamic messages -->
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-area">
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea id="messageInput" placeholder="Type your message or use voice..." rows="1" maxlength="4000"></textarea>
+                        <div class="input-actions">
+                            <button id="voiceBtn" class="btn-icon voice-btn" title="Voice Input">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                            <button id="sendBtn" class="btn-send" title="Send Message" disabled>
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="voiceIndicator" class="voice-indicator hidden">
+                        <div class="voice-waves">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <span class="voice-text">Listening...</span>
+                        <button id="stopVoiceBtn" class="btn-icon"><i class="fas fa-stop"></i></button>
+                    </div>
+                    <p class="input-footer">Mini Mind uses Gemini. Responses may not always be accurate. Always consult professionals for medical advice.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
